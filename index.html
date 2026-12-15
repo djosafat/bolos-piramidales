@@ -1,4 +1,4 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Bolos Piramidales 3.2</title><style>*{box-sizing:border-box}body{margin:0;background:#32215c;color:white;font:15px system-ui;overflow:hidden}#game{position:absolute;inset:0;touch-action:none}#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 2px 4px #000}#controls{position:absolute;bottom:0;left:0;right:0;background:#43276bed;padding:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}#hud{flex-wrap:wrap;gap:4px 10px;justify-content:center}#bomb{font-size:12px}#material{top:43px!important}#msg{top:64px}#controls button{padding:9px 11px}button[aria-pressed="true"]{outline:2px solid white;outline-offset:1px}@media(max-width:600px){#hud{font-size:12px}#controls{gap:5px;padding:6px}#controls button{font-size:12px;padding:8px}#msg{font-size:13px;top:76px!important}}input{width:100px;accent-color:#ffda57}button{background:#ffda57;color:#172333;border:0;border-radius:8px;padding:10px;font-weight:bold}button:disabled{opacity:.4}#msg{position:absolute;top:64px;width:100%;text-align:center;pointer-events:none;font-weight:bold}#overlay{position:absolute;inset:0;display:none;place-items:center;background:#0009}#panel{background:#51317b;padding:25px;border-radius:15px;text-align:center;max-width:90%}#loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px}</style><div id="game"></div><div id="hud"><b id="level"></b><b id="count"></b><b id="shots"></b><b id="bomb"></b></div><div id="material" style="position:absolute;top:30px;width:100%;text-align:center;font-size:12px;pointer-events:none"></div><div id="msg">Toca cualquier punto para disparar</div><div id="controls"><button id="useBomb" style="background:#ff7850">💣 Bombas: 0</button><button id="useSuper" style="background:#f54d9b">💥 Súper: 0</button><button id="useBoom">🪃 Búmeran: 0</button><button id="useMissile" style="background:#6fe5f5">🚀 Misiles: 0</button><button id="cam">Cámara</button><button id="reset">Reiniciar</button><button id="sound">🔊</button></div><div id="overlay"><div id="panel"><h2 id="result"></h2><p id="detail"></p><button id="next">Continuar</button> <button id="close">Ver tablero</button></div></div><div id="loading">Cargando el juego 3D…</div><script>
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Bolos Piramidales 3.3</title><style>*{box-sizing:border-box}body{margin:0;background:#32215c;color:white;font:15px system-ui;overflow:hidden}#game{position:absolute;inset:0;touch-action:none}#hud{position:absolute;top:8px;left:8px;right:8px;display:flex;justify-content:space-between;pointer-events:none;text-shadow:0 2px 4px #000}#controls{position:absolute;bottom:0;left:0;right:0;background:#43276bed;padding:8px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}#hud{flex-wrap:wrap;gap:4px 10px;justify-content:center}#bomb{font-size:12px}#material{top:43px!important}#msg{top:64px}#controls button{padding:9px 11px}button[aria-pressed="true"]{outline:2px solid white;outline-offset:1px}@media(max-width:600px){#hud{font-size:12px}#controls{gap:5px;padding:6px}#controls button{font-size:12px;padding:8px}#msg{font-size:13px;top:76px!important}}input{width:100px;accent-color:#ffda57}button{background:#ffda57;color:#172333;border:0;border-radius:8px;padding:10px;font-weight:bold}button:disabled{opacity:.4}#msg{position:absolute;top:64px;width:100%;text-align:center;pointer-events:none;font-weight:bold}#overlay{position:absolute;inset:0;display:none;place-items:center;background:#0009}#panel{background:#51317b;padding:25px;border-radius:15px;text-align:center;max-width:90%}#loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:25px}</style><div id="game"></div><div id="hud"><b id="level"></b><b id="count"></b><b id="shots"></b><b id="bomb"></b></div><div id="material" style="position:absolute;top:30px;width:100%;text-align:center;font-size:12px;pointer-events:none"></div><div id="msg">Toca cualquier punto para disparar</div><div id="controls"><button id="useBomb" style="background:#ff7850">💣 Bombas: 0</button><button id="useSuper" style="background:#f54d9b">💥 Súper: 0</button><button id="useBoom">🪃 Búmeran: 0</button><button id="useMissile" style="background:#6fe5f5">🚀 Misiles: 0</button><button id="cam">Cámara</button><button id="reset">Reiniciar</button><button id="sound">🔊</button></div><div id="overlay"><div id="panel"><h2 id="result"></h2><p id="detail"></p><button id="next">Continuar</button> <button id="close">Ver tablero</button></div></div><div id="loading">Cargando el juego 3D…</div><script>
 /*
 The MIT License
 
@@ -144,9 +144,9 @@ src.start();
 }catch(e){console.warn('Sonido del misil no disponible',e);}
 }
 let lastCrack=-10;function crack(kind,v){if(muted||!audio||audio.currentTime-lastCrack<.12)return;const t=audio.currentTime;lastCrack=t;const d=.27,b=audio.createBuffer(1,Math.ceil(audio.sampleRate*d),audio.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++){const x=i/audio.sampleRate;a[i]=(Math.random()*2-1)*Math.exp(-x*17)*(0.55+0.45*Math.cos(x*170));}const n=audio.createBufferSource(),f=audio.createBiquadFilter(),g=audio.createGain();n.buffer=b;f.type='bandpass';f.frequency.value=kind===1||kind===3?3500:950;f.Q.value=.65;g.gain.value=Math.min(.8,.25+v*.025);n.connect(f);f.connect(g);g.connect(audio.destination);n.start();}function update(){const mb=$("useMissile");mb.textContent=(missileArmed?"🚀 ARMADO: ":"🚀 Misiles: ")+missileBank;mb.disabled=!missileBank||finished||!remaining;mb.style.background=missileArmed?"#62e6a0":"#6fe5f5";mb.setAttribute("aria-pressed",String(missileArmed));$("useSuper").textContent=(superArmed?"💥 ARMADA: ":"💥 Súper: ")+superBank;$ ("useSuper").disabled=!superBank||finished||!remaining;$("useSuper").style.background=superArmed?"#62e6a0":"#f54d9b";$("useBoom").textContent=(boomArmed?"🪃 ARMADO: ":"🪃 Búmeran: ")+boomBank;$("useBoom").disabled=!boomBank||finished||!remaining;$("useBoom").style.background=boomArmed?"#62e6a0":"#ffda57";$('bomb').textContent='💣 '+(50-progress)+' · 🪃 '+(23-totalShots%23)+' · 💥 '+(100-totalShots%100)+' · 🚀 '+(33-totalShots%33);$('useBomb').textContent=armed?'💣 ARMADA ('+bombs+')':'💣 Bombas: '+bombs;$('useBomb').disabled=!bombs||finished||!remaining;$('useBomb').style.background=armed?'#ffda57':'#ff7850';$('level').textContent='Nivel '+level;$('count').textContent='Objetos: '+pending()+'/'+initialCount;$('shots').textContent='Tiros: '+remaining+'/'+limit;}
-const SPEED=30, MISSILE_DURATION=.35, RELOAD=.325;
+const SPEED=30, CANNON_MASS=8, CANNON_CONTACT_GAIN=1.13, MISSILE_DURATION=.35, RELOAD=.325;
 function launch(target){if(cooldown>0||finished||!remaining)return;const origin=cannon.position.clone();const delta=target.clone().sub(origin);if(delta.length()<.01)delta.set(0,0,-1);// Solve flight time from the actual muzzle, retaining fixed launch speed.
-const muzzle=1.53,g=9.82;const aim=t=>delta.clone().add(new T.Vector3(0,.5*g*t*t,0));const f=t=>aim(t).length()-muzzle-SPEED*t;let lo=0,hi=0;for(let t=1/240;t<=SPEED/g*2;t+=1/240){if(f(t)<=0){hi=t;lo=Math.max(0,t-1/240);break;}}let dir;if(hi>0){for(let i=0;i<32;i++){const mid=(lo+hi)/2;if(f(mid)>0)lo=mid;else hi=mid;}dir=aim((lo+hi)/2).normalize();}else{dir=delta.clone().normalize();}if((boomArmed&&boomBank>0)||(missileArmed&&missileBank>0))dir=delta.clone().normalize();const p=origin.clone().addScaledVector(dir,muzzle);try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){};if(!(missileArmed&&missileBank>0)){if(boomArmed)tone(380);else cannonSound();}barrel.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);const missile=missileArmed&&missileBank>0;if(missile){missileBank--;saveMissile()}missileArmed=false;const boomer=!missile&&boomArmed&&boomBank>0;if(boomer){boomBank--;saveBoom()}boomArmed=false;const superShot=!missile&&!boomer&&superArmed&&superBank>0;const special=superShot||(!missile&&!boomer&&armed&&bombs>0);if(superShot){superBank--;saveSuper()}else if(special)bombs--;superArmed=false;armed=false;totalShots++;if(totalShots%33===0){missileBank++;saveMissile()}if(totalShots%23===0){boomBank++;saveBoom()}if(totalShots%100===0){superBank++;saveSuper()}if(++progress>=50){progress=0;bombs++}saveBombs();ball=missile?makeMissile(p,dir):meshBody(new T.SphereGeometry(r,24,16),new C.Sphere(r),8,p.x,p.y,p.z,superShot?0xff28bf:special?0xff5420:0x216ac2,.3);const shot={o:ball,age:0,special,superShot,spent:false,missile,boomer,phase:0,origin:p.clone(),dir:dir.clone(),target:target.clone(),hits:0,passed:new Set(),travel:0};if(boomer){ball.mesh.geometry.dispose();const sh=new T.Shape();sh.moveTo(-.85,.35);sh.lineTo(-.17,-.25);sh.quadraticCurveTo(0,-.4,.17,-.25);sh.lineTo(.85,.35);sh.lineTo(.65,.55);sh.lineTo(0,.05);sh.lineTo(-.65,.55);sh.closePath();ball.mesh.geometry=new T.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:2});ball.mesh.material.color.setHex(0xffbc32);ball.body.addEventListener("collide",e=>{if(shot.spent)return;const hit=blocks.some(b=>b.body===e.body);if(hit){shot.hits++;}else if(obstacles.some(b=>b.body===e.body)){shot.lost=true;}});}if(missile){shot.flightDistance=missileFlightDistance(p,dir,target);shot.flightElapsed=0;missileSound();shot.firedAt=performance.now();}projectiles.push(shot);if(special){ball.mesh.material.emissive.setHex(0xff3300);ball.mesh.material.emissiveIntensity=.9;ball.body.addEventListener('collide',e=>{if(!shot.spent&&(blocks.some(b=>b.body===e.body)||e.body===platform.body||shelves.some(s=>s.o.body===e.body)||e.body.mass===0||obstacles.some(o=>o.body===e.body))){shot.spent=true;blasts.push({shot,pos:ballPosition(shot)})}})}flash.position.copy(p);flash.visible=!boomer&&!missile;flashTime=boomer||missile?0:.15;ball.mesh.visible=true;ball.body.wakeUp();ball.body.collisionFilterMask=missile?0:~2;ball.body.linearDamping=0;ball.body.velocity.set(missile?0:dir.x*SPEED,missile?0:dir.y*SPEED,missile?0:dir.z*SPEED);ball.body.angularVelocity.set(0,0,0);remaining--;active=true;cooldown=RELOAD;elapsed=quiet=0;$('msg').textContent=missile?'¡MISIL!':boomer?'¡Búmeran!':superShot?'¡SÚPER BOMBA!':special?'¡BOLA BOMBA!':'¡Cañonazo!';update()}
+const muzzle=1.53,g=9.82;const aim=t=>delta.clone().add(new T.Vector3(0,.5*g*t*t,0));const f=t=>aim(t).length()-muzzle-SPEED*t;let lo=0,hi=0;for(let t=1/240;t<=SPEED/g*2;t+=1/240){if(f(t)<=0){hi=t;lo=Math.max(0,t-1/240);break;}}let dir;if(hi>0){for(let i=0;i<32;i++){const mid=(lo+hi)/2;if(f(mid)>0)lo=mid;else hi=mid;}dir=aim((lo+hi)/2).normalize();}else{dir=delta.clone().normalize();}if((boomArmed&&boomBank>0)||(missileArmed&&missileBank>0))dir=delta.clone().normalize();const p=origin.clone().addScaledVector(dir,muzzle);try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){};if(!(missileArmed&&missileBank>0)){if(boomArmed)tone(380);else cannonSound();}barrel.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),dir);const missile=missileArmed&&missileBank>0;if(missile){missileBank--;saveMissile()}missileArmed=false;const boomer=!missile&&boomArmed&&boomBank>0;if(boomer){boomBank--;saveBoom()}boomArmed=false;const superShot=!missile&&!boomer&&superArmed&&superBank>0;const special=superShot||(!missile&&!boomer&&armed&&bombs>0);if(superShot){superBank--;saveSuper()}else if(special)bombs--;superArmed=false;armed=false;totalShots++;if(totalShots%33===0){missileBank++;saveMissile()}if(totalShots%23===0){boomBank++;saveBoom()}if(totalShots%100===0){superBank++;saveSuper()}if(++progress>=50){progress=0;bombs++}saveBombs();ball=missile?makeMissile(p,dir):meshBody(new T.SphereGeometry(r,24,16),new C.Sphere(r),CANNON_MASS,p.x,p.y,p.z,superShot?0xff28bf:special?0xff5420:0x216ac2,.3);const shot={o:ball,age:0,special,superShot,spent:false,missile,boomer,phase:0,origin:p.clone(),dir:dir.clone(),target:target.clone(),hits:0,passed:new Set(),travel:0};if(boomer){ball.mesh.geometry.dispose();const sh=new T.Shape();sh.moveTo(-.85,.35);sh.lineTo(-.17,-.25);sh.quadraticCurveTo(0,-.4,.17,-.25);sh.lineTo(.85,.35);sh.lineTo(.65,.55);sh.lineTo(0,.05);sh.lineTo(-.65,.55);sh.closePath();ball.mesh.geometry=new T.ExtrudeGeometry(sh,{depth:.16,bevelEnabled:true,bevelSize:.04,bevelThickness:.04,bevelSegments:2});ball.mesh.material.color.setHex(0xffbc32);ball.body.addEventListener("collide",e=>{if(shot.spent)return;const hit=blocks.some(b=>b.body===e.body);if(hit){shot.hits++;}else if(obstacles.some(b=>b.body===e.body)){shot.lost=true;}});}if(missile){shot.flightDistance=missileFlightDistance(p,dir,target);shot.flightElapsed=0;missileSound();shot.firedAt=performance.now();}projectiles.push(shot);if(special){ball.mesh.material.emissive.setHex(0xff3300);ball.mesh.material.emissiveIntensity=.9;ball.body.addEventListener('collide',e=>{if(!shot.spent&&(blocks.some(b=>b.body===e.body)||e.body===platform.body||shelves.some(s=>s.o.body===e.body)||e.body.mass===0||obstacles.some(o=>o.body===e.body))){shot.spent=true;blasts.push({shot,pos:ballPosition(shot)})}})}flash.position.copy(p);flash.visible=!boomer&&!missile;flashTime=boomer||missile?0:.15;ball.mesh.visible=true;ball.body.wakeUp();ball.body.collisionFilterMask=missile?0:~2;ball.body.linearDamping=0;ball.body.velocity.set(missile?0:dir.x*SPEED,missile?0:dir.y*SPEED,missile?0:dir.z*SPEED);ball.body.angularVelocity.set(0,0,0);remaining--;active=true;cooldown=RELOAD;elapsed=quiet=0;$('msg').textContent=missile?'¡MISIL!':boomer?'¡Búmeran!':superShot?'¡SÚPER BOMBA!':special?'¡BOLA BOMBA!':'¡Cañonazo!';update()}
 // The missile uses swept intersections against the actual compound box colliders.
 function missileVisualGeometry(){
 const parts=[];
@@ -174,11 +174,12 @@ const geo=new T.BufferGeometry();
 geo.setAttribute('position',new T.Float32BufferAttribute(positions,3));
 geo.setAttribute('normal',new T.Float32BufferAttribute(normals,3));
 geo.setAttribute('color',new T.Float32BufferAttribute(colors,3));
+geo.scale(1.6,1,1.6);
 geo.computeBoundingSphere();geo.computeBoundingBox();return geo;
 }
 function makeMissile(p,dir){
-// Larger visual only: preserve the original penetration radius and physics.
-const o=meshBody(missileVisualGeometry(),new C.Sphere(.21),0,p.x,p.y,p.z,0xffffff);
+// The missile has a cannonball-sized swept collision envelope, independent of visual thickness.
+const o=meshBody(missileVisualGeometry(),new C.Sphere(r),0,p.x,p.y,p.z,0xffffff);
 o.body.collisionFilterMask=0;o.body.collisionFilterGroup=4;o.mesh.material.vertexColors=true;o.mesh.material.metalness=.25;o.mesh.material.roughness=.38;o.mesh.material.emissive.setHex(0x12384f);o.mesh.material.emissiveIntensity=.22;
 const q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dir);o.body.quaternion.set(q.x,q.y,q.z,q.w);o.mesh.position.copy(p);o.mesh.quaternion.copy(q);return o;
 }
@@ -193,11 +194,77 @@ let earliest=null;
 for(let i=0;i<body.shapes.length;i++){const sh=body.shapes[i];if(!sh.halfExtents)continue;const off=body.shapeOffsets[i],rot=body.shapeOrientations[i];const sQ=new T.Quaternion(rot.x,rot.y,rot.z,rot.w).invert();const v=new T.Vector3(off.x,off.y,off.z);const hit=slabHit(A.clone().sub(v).applyQuaternion(sQ),B.clone().sub(v).applyQuaternion(sQ),sh.halfExtents,pad);if(hit!==null&&(earliest===null||hit<earliest))earliest=hit;}
 return earliest;
 }
+// Return the earliest actual spherical contact with a compound box, its
+// surface point, and the inward normal. No artificial side or corner hits.
+function sweptSphereContact(a,b,body,radius){
+const bodyQ=new T.Quaternion(body.quaternion.x,body.quaternion.y,body.quaternion.z,body.quaternion.w);
+const center=new T.Vector3(body.position.x,body.position.y,body.position.z);
+const inverse=bodyQ.clone().invert(),A=a.clone().sub(center).applyQuaternion(inverse),B=b.clone().sub(center).applyQuaternion(inverse);
+let best=null;
+for(let i=0;i<body.shapes.length;i++){
+const sh=body.shapes[i];if(!sh.halfExtents)continue;
+const off=body.shapeOffsets[i],rot=body.shapeOrientations[i],offset=new T.Vector3(off.x,off.y,off.z);
+const shapeQ=new T.Quaternion(rot.x,rot.y,rot.z,rot.w),inv=shapeQ.clone().invert();
+const p=A.clone().sub(offset).applyQuaternion(inv),q=B.clone().sub(offset).applyQuaternion(inv),d=q.clone().sub(p),h=sh.halfExtents;
+const broad=slabHit(p,q,h,radius);if(broad===null||(best&&broad>best.t))continue;
+const nearest=v=>new T.Vector3(T.MathUtils.clamp(v.x,-h.x,h.x),T.MathUtils.clamp(v.y,-h.y,h.y),T.MathUtils.clamp(v.z,-h.z,h.z));
+const pointAt=t=>p.clone().addScaledVector(d,t);
+const dist=t=>{const v=pointAt(t);return v.distanceToSquared(nearest(v));};
+const rr=radius*radius+1e-9;
+let hit=broad;
+if(dist(hit)>rr){
+// Squared distance to a convex box along a line is convex. Find its
+// minimum, then bisect the first radius crossing (if any).
+let lo=hit,hi=best?best.t:1;
+for(let j=0;j<25;j++){const x=(2*lo+hi)/3,y=(lo+2*hi)/3;if(dist(x)<dist(y))hi=y;else lo=x;}
+const minT=(lo+hi)/2;
+if(dist(minT)>rr&&dist(hi)>rr)continue;
+lo=hit;hi=dist(minT)<=rr?minT:hi;
+for(let j=0;j<25;j++){const mid=(lo+hi)/2;if(dist(mid)<=rr)hi=mid;else lo=mid;}
+hit=hi;
+}
+if(best&&hit>=best.t)continue;
+const c=pointAt(hit),point=nearest(c),normal=point.clone().sub(c);
+if(normal.lengthSq()<1e-12){
+// If the sweep starts within a box, choose the nearest surface.
+const axis=['x','y','z'].reduce((u,v)=>h[u]-Math.abs(c[u])<h[v]-Math.abs(c[v])?u:v);
+const sign=c[axis]!==0?Math.sign(c[axis]):(d[axis]>0?-1:1);
+point[axis]=sign*h[axis];normal.set(0,0,0);normal[axis]=-sign;
+}else normal.normalize();
+best={t:hit,point:point.applyQuaternion(shapeQ).add(offset).applyQuaternion(bodyQ).add(center),normal:normal.applyQuaternion(shapeQ).applyQuaternion(bodyQ).normalize()};
+}
+return best;
+}
 function sparks(pos,color,count=5){
 if(effects.length>350)return;
 for(let i=0;i<count;i++){const m=new T.Mesh(new T.TetrahedronGeometry(.08+Math.random()*.09),new T.MeshBasicMaterial({color,transparent:true,opacity:1}));m.position.copy(pos);scene.add(m);effects.push({m,t:0,v:new T.Vector3((Math.random()-.5)*5,1+Math.random()*4,(Math.random()-.5)*5),spin:true});}
 }
-function missileHit(o,pos,dir){crack(o.kind,15);o.body.wakeUp();if(o.kind===4&&!o.triggered){o.triggered=true;objectBlasts.push(o)}else if([1,2,3].includes(o.kind)&&!o.triggered){o.triggered=true;fractures.push(o)}else{const f=15*Math.sqrt(o.body.mass);o.body.applyImpulse(new C.Vec3(dir.x*f,dir.y*f+2,dir.z*f),new C.Vec3(pos.x,pos.y,pos.z));}sparks(pos,0x9af8ff,4);}
+function missileHit(o,contact,dir){
+// Compute the same initial normal impulse as an ordinary 8-mass ball
+// traveling at SPEED, regardless of the faster visual flight. The virtual
+// ball is renewed at every contact, so the missile never slows or deflects.
+const body=o.body,point=new C.Vec3(contact.point.x,contact.point.y,contact.point.z);
+const n=new C.Vec3(contact.normal.x,contact.normal.y,contact.normal.z);
+body.wakeUp();body.updateInertiaWorld(true);
+const vAtPoint=new C.Vec3();body.getVelocityAtWorldPoint(point,vAtPoint);
+const incoming=new C.Vec3(dir.x*SPEED,dir.y*SPEED,dir.z*SPEED);
+const v=Math.max(0,incoming.vsub(vAtPoint).dot(n));
+if(v<=1e-6)return;
+const arm=point.vsub(body.position),cross=arm.cross(n),rot=body.invInertiaWorld.vmult(cross);
+const k=1/CANNON_MASS+body.invMass+Math.max(0,cross.dot(rot));
+const restitution=.08*(body.material?body.material.restitution:.08);
+// Calibrated to the mean direct impact of the normal ball in the
+// game's 120 Hz discrete Cannon solver.
+const impulse=CANNON_CONTACT_GAIN*(1+Math.max(0,restitution))*v/k;
+body.applyImpulse(n.scale(impulse),point);
+if(v>1.5)crack(o.kind,v);
+// The same direct-impact material rules used by a cannonball.
+if(!o.triggered){
+if(o.kind===4&&v>5){o.triggered=true;objectBlasts.push(o);}
+else if([1,2,3].includes(o.kind)&&v>(o.kind===1?3.8:o.kind===3?5.5:8)){o.triggered=true;fractures.push(o);}
+}
+sparks(contact.point,0x9af8ff,4);
+}
 function missileFlightDistance(origin,dir,target){
 let distance=10;
 if(target){distance=Math.max(distance,target.clone().sub(origin).dot(dir)+2.5);}
@@ -216,8 +283,8 @@ const stepTime=Math.min(Math.max(dt,0),MISSILE_DURATION-p.flightElapsed);
 if(stepTime<=0){if(p.flightElapsed>=MISSILE_DURATION-1e-9)p.lost=true;return;}
 const stepDistance=p.flightDistance*stepTime/MISSILE_DURATION;
 const b=a.clone().addScaledVector(p.dir,stepDistance);const targets=new Set(blocks);let stop=1,blocked=false;const contacts=[];
-for(const o of items){if(o===p.o||o.body.collisionFilterGroup===2)continue;const isBlock=targets.has(o);if(!isBlock&&o.body.mass!==0)continue;if(!isBlock&&o.body.collisionFilterGroup===4)continue;if(isBlock&&p.passed.has(o))continue;const t=hitBodySegment(a,b,o.body,isBlock?.13:.22);if(t===null)continue;if(isBlock)contacts.push({o,t});else{stop=Math.min(stop,t);blocked=true;}}
-contacts.sort((a,b)=>a.t-b.t);for(const {o,t} of contacts){if(t>=stop&&blocked)break;p.passed.add(o);missileHit(o,a.clone().lerp(b,t),p.dir);}
+for(const o of items){if(o===p.o||o.body.collisionFilterGroup===2)continue;const isBlock=targets.has(o);if(!isBlock&&o.body.mass!==0)continue;if(!isBlock&&o.body.collisionFilterGroup===4)continue;if(isBlock&&p.passed.has(o))continue;const contact=sweptSphereContact(a,b,o.body,r);if(contact===null)continue;if(isBlock)contacts.push({o,t:contact.t,contact});else{stop=Math.min(stop,contact.t);blocked=true;}}
+contacts.sort((a,b)=>a.t-b.t);for(const {o,t,contact} of contacts){if(t>=stop&&blocked)break;p.passed.add(o);missileHit(o,contact,p.dir);}
 const end=a.clone().lerp(b,stop);p.o.body.position.set(end.x,end.y,end.z);p.o.body.aabbNeedsUpdate=true;p.travel+=stepDistance*stop;p.flightElapsed+=stepTime*stop;
 if(blocked){sparks(end,0xffce58,10);tone(90);p.lost=true;}else if(p.flightElapsed>=MISSILE_DURATION-1e-9)p.lost=true;
 }
