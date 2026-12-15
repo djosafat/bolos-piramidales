@@ -1,8 +1,10 @@
-# Bolos Piramidales 3.1
+# Bolos Piramidales 3.2
 
 Juego 3D de demolición por niveles. Toca cualquier punto del escenario para disparar desde el cañón. La misión consiste en vaciar todas las plataformas de objetos móviles, dentro del límite de tiros.
 
 ## Novedades
+
+- Versión 3.2: cohete de cuerpo cilíndrico alargado blanco, punta y aletas rojas; vuelo y sonido de 0.35 segundos nominales, con distancia adaptada a la estructura. Si impacta en una plataforma o columna, el vuelo termina antes. Conserva el alcance máximo, la penetración en bloques y las recompensas.
 
 - Versión 3.1: misil visualmente más grande, con nariz de color, aletas y estela de fuego integrada. Sonido sintetizado de paso veloz de avión con tono descendente. La física, velocidad, alcance y recompensas se conservan.
 
