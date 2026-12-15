@@ -1,8 +1,10 @@
-# Bolos Piramidales 3.0
+# Bolos Piramidales 3.1
 
 Juego 3D de demolición por niveles. Toca cualquier punto del escenario para disparar desde el cañón. La misión consiste en vaciar todas las plataformas de objetos móviles, dentro del límite de tiros.
 
 ## Novedades
+
+- Versión 3.1: misil visualmente más grande, con nariz de color, aletas y estela de fuego integrada. Sonido sintetizado de paso veloz de avión con tono descendente. La física, velocidad, alcance y recompensas se conservan.
 
 - Recarga de 0.325 s (antes 0.65 s).
 - Búmeran cada 23 tiros, misil cada 33, bomba cada 50 y súper bomba cada 100. Todos son opcionales, acumulables y consumen un tiro del nivel.
