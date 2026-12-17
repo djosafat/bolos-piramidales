@@ -1,8 +1,18 @@
-# Bolos Piramidales 3.3
+# Bolos Piramidales 3.8
 
 Juego 3D de demolición por niveles. Toca cualquier punto del escenario para disparar desde el cañón. La misión consiste en vaciar todas las plataformas de objetos móviles, dentro del límite de tiros.
 
 ## Novedades
+
+- Versión 3.8: campaña de 101 niveles. Después de superar el último nivel se presenta el mensaje final y los créditos de David J. Santana con ayuda de ChatGpt 2026, con la posibilidad de volver al nivel 1. Los explosivos son cubos con una imagen de bomba original en todas sus caras y su cantidad está limitada a cinco. En el fondo aparece progresivamente la palabra Destrucción: D en el nivel 10, una letra adicional cada diez niveles y la palabra completa en el nivel 101.
+
+- Versión 3.7: se eliminan las columnas negras que eran obstáculos sobre las plataformas (tanto su imagen como su colisión); las columnas de soporte permanecen. El fondo, la niebla y el suelo cambian de color cada diez niveles, con una paleta que se mantiene durante la campaña. Se conservan los diseños de los escenarios, alturas, cantidad de bloques, tiros y comodines.
+
+- Versión 3.6: plataformas de menor altura, con una diferencia de 0.65 unidades entre pisos en lugar de 2.15; la altura máxima de las plataformas de cuatro pisos baja de 10.05 a 5.55 unidades. Un 20 % más de tiros respecto a la versión 3.5 en cada nivel, redondeando hacia arriba. Se mantiene la variedad de escenarios, la cámara y todos los comodines.
+
+- Versión 3.5: cámara principal elevada y ligeramente más alejada del cañón. El encuadre reserva la parte inferior para el cañón y prioriza la visibilidad de las plataformas, también en orientación vertical. Se conserva el origen físico del disparo, la potencia y el resto de las reglas.
+
+- Versión 3.4: doce familias de escenarios base, de una a cuatro terrazas a alturas distintas; plataformas rectangulares, L, T, cruz, U y quebradas. El diseño rota y se refleja al avanzar ciclos. Cada plataforma tiene colisiones compuestas y su propia superficie de objetivo. El misil tiene el doble de impulso de la versión anterior, sin cambiar su trayectoria, radio de contacto, duración ni recompensas. Las plataformas y columnas siguen siendo obstáculos fijos.
 
 - Versión 3.3: misil con un cuerpo 60 % más grueso sin cambiar su longitud. Radio de contacto igual al de la bola normal; cada impacto reproduce el impulso normal de una bola de masa 8 y velocidad 30, considerando el peso y la inercia del bloque y calibrado al impacto medio de la simulación física. El misil no pierde velocidad ni potencia tras atravesar los objetos móviles, y conserva las reglas de ruptura por material, la duración de 0.35 s y las recompensas. Las superficies fijas pueden detenerlo.
 
